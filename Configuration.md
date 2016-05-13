@@ -16,4 +16,4 @@ This is particularly a problem for users of Windows systems, though Arduino does
 
 * Option: BTLE from phone app
 
-Having a node that also has a BTLE radio is an interesting variation, possible based on an NRF51822 module instead of a plain MCU.  But it adds about $4 in cost, and a phone may not be the right tool for configuration.  These would however be handed alternative forms to build - can use them with a phone for networking coverage mapping, too.
+Having a node that also has a BTLE radio is an interesting variation, possible based on an NRF51822 module instead of a plain MCU.  But it adds about $4 in cost, and a phone may not be the right tool for configuration.  These would however be handy alternative forms to build - can use them with a phone for networking coverage mapping, too.  Hopefully if the basic node is based on a Cortex-M, porting the firmware to a BTLE-enabled Cortex-M won't be too hard.
