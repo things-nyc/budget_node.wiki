@@ -67,11 +67,11 @@ We should be able to pull data from an HX711 load cell (scale) interface, the qu
 
 ##Outputs
 
-The Things Network is capable of passing messages down to nodes as well, though we may not support this in the first version of the firmware.  The simplest form of downstream messaging is that when a node reports (an item of interest, or just checking in every few hour(s) it can receive a reply message.   Implicit in this, is that you can't control something *quickly* except in response to an event that makes the node wake up and contact the network.
+The Things Network is capable of passing messages down to nodes as well, though we may not support this in the first version of the firmware.  The simplest form of downstream messaging is that when a node reports an item of interest, or just checking in every few hour(s) it can receive a similarly brief message in reply, which our firmware can decode to actions.   Implicit in this, is that you can't control something *quickly* except in response to an event that makes the node wake up and contact the network.
 
-* ***I want to turn on an LED***
+* ***I want to turn on a small LED***
 
-
+For low-current examples, this can be done directly from an output of the node's processor.  Likely the node will even have a tiny LED on it which you can control as one of the basic demos.
 
 * ***I want to switch Mains (AC) power to something***
 
@@ -80,10 +80,6 @@ We should be able to run a Solid State Relay, especially if we can use a mains p
 * ***I want to dim a Mains powered light or speed control a Mains powered motor***
 
 Much like the simple on/off case, this requires care to safely implement.  Although implementing a delay after zero crossing to run a TRIAC is within the theoretical capability of our node's process, it is probably better at least initialy to use a separate, connectorized speed controller module.
-
-* ***I want to turn on a small LED***
-
-For low-current examples, this can be done directly from an output of the node's processor.  Likely the node will even have a tiny LED on it.
 
 * ***I want to play a sound / song***
 
@@ -105,5 +101,7 @@ Weak motors can be driven with an H-bridge, moderate power ones 3d-printer type 
 
 Most of the MCUs we are considering can product a pulse width modulated output to a servo.  We may need to boost to closer to 5v.  Servos will consume substantial power even when not moving, so we may want to use something like an RT9701 to enable power to them.  Our firmware could have a configurable rule for how long to leave their power on.
 
+* ***I want to run a strip of addressable LED lights***
 
+This should be possible,  but TTN is probably most appropriate for switching *between* pre-configured patterns stored on the node - actually downloading the pattern would use too much network bandwidth.  LED lights typically require a 5v output logic signal, some clever timing, and local pattern storage (if it is a data- rather than program- based pattern).  Utlimately that can all be implemented on the node board itself, but in the first version it may be simplest to have the node board communicate with another MCU that drives the LEDs (also avoids any chance of the LEDs blinking when the radio is active, something that could otherwise require care to avoid)
  
