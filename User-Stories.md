@@ -41,7 +41,7 @@ Many MEMS accelerometer chips have a low current motion alarm wakeup mode.  Most
 
 * ***I want to measure distance with an Ultrasonic Sensor***
 
-This should be fairly simple, somewhat like analog inputs we'd have a configuration for how often to wake up and take a reading, and what results are interesting to report
+This should be fairly simple, somewhat like analog inputs we'd have a configuration for how often to wake up and take a reading, and what results are interesting to report. However the sensors tend to require 5v.
 
 
 ##User Stories by Application
