@@ -10,7 +10,7 @@
 
 # Microcontrollers
 
-An MCU is needed to both run the networking coded (LMiC or other) and to take measurements and decide which ones are worth reporting.
+An MCU is needed to both run the networking code (LMiC or other) and to take measurements and decide which ones are worth reporting.
 
 * ATmega-based Arduino
 
