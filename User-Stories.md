@@ -13,19 +13,23 @@ These are some of the simplest cases.  But we have to distinguish between "norma
 
 * ***I want to report when switch contacts close*** 
 
-This is the easy one, we configure and input with a pullup resistor and a falling edge interrupt.  If the switch is expected to then stay closed * for some time, we turn off the pullup, and periodically wake up to poll to see if we can turn it back on, ie, there is a minimum re-reporting interval that impact battery usage.  That's especially relevant if we are counting.
+This is the easy one, we configure a digital input with a pullup resistor and a falling edge interrupt.  If the switch is expected to then stay closed for some time, we turn off the pullup, and periodically wake up to poll to see if we can turn it back on.  This tends to mean that there is a minimum type (by battery usage decision) before which we can re-report a distinctly new event.  That's especially relevant if we are counting events.  The situation is better if the mechancial or electrical design of the switch means that the contacts can't stay closed for very long.
 
 * ***I want to report when switch contacts open*** 
 
-This is harder.  We can use a 100K or so pullup, but each one will increase battery consumption about 50% over normal sleep.  High pullup resistors may mean unreliability in contact.  We could try pulsing them with a stronger current source?    A more power efficient idea is to periodically wake up and poll the switch state, but that means a delay in reporting and potentially missing short events that begin and end between polls.
+This is harder.  We can use a 100K or so pullup, but each one will increase battery consumption about 50% over normal sleep.  High pullup resistors may mean unreliability in contact.  We could try pulsing them with a stronger current source then backing off to a weak pullup?    A more power efficient idea is to periodically wake up and poll the switch state, but that means a delay in reporting and potentially missing short events that entirely begin and end in the time between polling events.
 
 * ***I want to read a light sensor***
 
-Unless it is photovoltaic and produces a dramatic change, we probably have to wake up, power it, fire on the ADC, and read it, so we're in the polling-interval territory.  We can then right rules for absolute/change reporting thresholds.  PIR sensor modules can probably be used as interrupt sources, but the modules themselves consume power.
+Unless it is photovoltaic (solar cell) and the change between light and dark is fairly dramatic, this is probably the kind of thing we would need to periodically poll: wake up, power the sensor, power on and read the ADC, and read it.  We can then write rules for what is worth reporting - values above or below absolute thresholds, or values that have changed by a certain amount of percentage in a period of time or since the last report.  PIR sensor modules can probably be used as interrupt sources, but the modules themselves consume power.
+
+* ***I want to read temperature***
+
+We should be able to relatively easily support both thermistor / RTD type analog sensors, as well as digital ones like the Dallas 1-wire devices.  Thermocouples for high temperatures would require an additional amplifier circuit.  In any case, this is probably another of the analog type sensors where we configure a polling interval and reporting rules.
 
 * ***I want to read a digital signal from something else***
 
-This is fairly simple, trigger on either polarity works, we just need level conversion (voltage reduction) as we probably have a 3.3v class MCU running at around 2 - 2.5 volts.  Extension to monitoring serial output from something, or potentially the piezo buzzer or status LED in something is fairly straightforward providing the user is willing to crack it open and explore with a meter.  (Parsing trigger conditions from serial output, or distinguishing different buzz/flash patterns probably requires custom firmware or some future plugin).
+This is fairly simple, we will not use a pullup resistor so trigger on either polarity works, we just need level conversion (voltage reduction) as we probably have a 3.3v class MCU running at around 2 - 2.5 volts (note that the voltage conversion may consume power from the external device).  Extension to monitoring serial output from something, or potentially the piezo buzzer or status LED in something is fairly straightforward providing the user is willing to crack it open and explore with a meter.  But parsing trigger conditions from serial output, or distinguishing different buzz/flash patterns probably requires custom firmware or some future plugin.
 
 * ***I want to read an analog sensor / voltage***
 
@@ -38,14 +42,6 @@ Many MEMS accelerometer chips have a low current motion alarm wakeup mode.  Most
 * ***I want to measure distance with an Ultrasonic Sensor***
 
 This should be fairly simple, somewhat like analog inputs we'd have a configuration for how often to wake up and take a reading, and what results are interesting to report
-
-* ***I want to weigh something*** 
-
-We should be able to pull data from an HX711 load cell (scale) interface, the question is more powering it (requires 2.6 volts minimum, but does have good powerdown/sleep) Again this requires the periodic wake up and check approach.  Data sheet does not seem to say what the I/O voltages are - particularly, if the MCU's "high" output would be enough to register if the HX711 has a higher supply voltage, ie, run the MCU on 2xAA but the HX711 on a 3rd in series with them.
-
-* ***I want to count people/cars/bicycles***
-
-Mostly this comes down to the counting sensor, and if it requires power (from us or elsewhere).  Potentially an air-hose type sensor could be self powered enough to generate a signal or close switch contacts and generate a wakeup interrupt.
 
 
 ##User Stories by Application
@@ -60,7 +56,13 @@ Bait stations are typically molded plastic enclosure with several extruded block
 
 The Things Network can only support nodes which produce tiny amounts of data, so image sensors are out, unless they have local image processing which can produce a small, *infrequent* output based on what is seen.  General webcam (even if only one picture every once in a while) type applications require wifi, or at least GSM/LTE type of uplinks.
 
+* ***I want to count people/cars/bicycles***
 
+Mostly this comes down to the counting sensor, and if it requires power (from us or elsewhere).  Potentially an air-hose type sensor could be self powered enough to generate a signal or close switch contacts and generate a wakeup interrupt.
+
+* ***I want to weigh something*** 
+
+We should be able to pull data from an HX711 load cell (scale) interface, the question is more powering it (requires 2.6 volts minimum, but does have good powerdown/sleep) Again this requires the periodic wake up and check approach.  Data sheet does not seem to say what the I/O voltages are - particularly, if the MCU's "high" output would be enough to register if the HX711 has a higher supply voltage, ie, run the MCU on 2xAA but the HX711 on a 3rd in series with them.
 
 
 
