@@ -10,6 +10,8 @@ A user would enter the node's unique ID number (or scan a barcode?) into a GUI/W
 
 One end of the node's circuit board has USB contact fingers, which when thickened by a plastic doubler on the back allow it to be temporarily plugged into a computer's USB port.  It then shows up as either a USB mass storage device ("USB memory stick") to which a small configuration file is written, or a USB HID device to which configuration data is sent (zero software installation, vs minimal software installation).
 
+This does have the distinct advantage of working even when there is no TTN gateway coverage locally.  In fact, if using the HID mode we should probably have a way to simulate the network by talking to the node over USB rather than the radio, either just for debug interaction or potentially uplinking the packets to TTN infrastructure by way of the user's PC and its network.
+
 * BAD - USB Serial or other custom driver scheme
 
 This is particularly a problem for users of Windows systems, though Arduino does survive it (though doubtless with some turned-away users in the process).  For a power user however, having debug output available in a USB-serial mode, and bootloader for reflashing the actual firmware are definite advantages, so it is something we want to support as a secondary/optional mode.
