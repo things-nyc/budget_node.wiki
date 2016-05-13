@@ -13,7 +13,7 @@ These are some of the simplest cases.  But we have to distinguish between "norma
 
 * ***I want to report when switch contacts close*** 
 
-This is the easy one, we configure a digital input with a pullup resistor and a falling edge interrupt.  If the switch is expected to then stay closed for some time, we turn off the pullup, and periodically wake up to poll to see if we can turn it back on.  This tends to mean that there is a minimum type (by battery usage decision) before which we can re-report a distinctly new event.  That's especially relevant if we are counting events.  The situation is better if the mechancial or electrical design of the switch means that the contacts can't stay closed for very long.
+This is the easy one, we configure a digital input with a pullup resistor and a falling edge interrupt.  But power is being consumed in the pullup resistor whenever the switch is closed, so if the switch is expected to then stay closed for some time, we turn off the pullup, and periodically wake up and briefly turn it on to see if the switch has been opened, in which case we can then leave it on.  This tends to mean that there is a minimum time (vs battery usage decision) before which we can re-report a distinctly new event.  That's especially relevant if we are counting events.  The situation is better if the mechanical or electrical design of the switch means that the contacts can't stay closed for very long.
 
 * ***I want to report when switch contacts open*** 
 
