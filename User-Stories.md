@@ -3,7 +3,7 @@
 * [By type of Sensor](#User-Stories-by-Type-of-Sensor) I have a good idea where to start
 * [By Application](#User-Stories-by-Application) I know what I want to do but not where to start
 
-## ***User Stories by Type of Sensor***
+## User Stories by Type of Sensor
 
 A user has a problem they want to solve, and a starting idea of what sort of sensor they will use, so our view is mostly how to make that sensor work with The Things Network.  Sensors will probably include both common hardware store / hobby / Arduino accessory types of things, and also esoteric industrial / environmental / scientific sensors.
 
