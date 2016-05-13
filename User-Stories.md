@@ -48,7 +48,7 @@ We should be able to pull data from an HX711 load cell (scale) interface, the qu
 Mostly this comes down to the counting sensor, and if it requires power (from us or elsewhere).  Potentially an air-hose type sensor could be self powered enough to generate a signal or close switch contacts and generate a wakeup interrupt.
 
 
-## ***User Stories by Application*** - the "how do I even do this?" section
+##User Stories by Application## - the "how do I even do this?" section
 
 * ***I want to see a picture of someone who does...***
 
