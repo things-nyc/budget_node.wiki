@@ -4,6 +4,8 @@ Simple idea: report the state of all digital inputs and ADCs, let a reply set al
 
 Of course that won't really work - there are issues like how often to report, how to control which bidirectional pin is an input or an output, the inefficiency of sending all readings, which pullup resistors get enabled, etc.
 
+*There's also the question of how we implement this: Do we treat the configuration as data for our own custom logic engine, do we compile the rules to a scripting language like Lua and interpret that, or do we compile the rules to a small decision-making block of raw machine code and call into that?*
+
 * Digital Inputs
 
 Configure rising or falling wakeup triggers
