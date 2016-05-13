@@ -1,4 +1,4 @@
-#Design Goals
+#Design and Goals
 
 The Things Network is about participation, so we want to have something inexpensive, simple, and accessible - it should not require traditional programming skills (even Arduino-level) to set up a connected gadget.
 
@@ -9,3 +9,5 @@ To that end the current thought is to have something that comes out of the box w
 * [[Possible Hardware]]
 
 * [[Power Supply Considerations]]
+
+* General beyond-NYC The Things Network page on [node options](http://thethingsnetwork.org/wiki/Hardware/OverviewNodes)
