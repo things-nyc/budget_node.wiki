@@ -6,7 +6,9 @@ To that end the current thought is to have something that comes out of the box w
 
 * [User Stories](https://github.com/cstratton/budget_node/wiki/User-Stories) A list of specific and non-specific use cases, and related technical discussion of how we could (or in a few cases could not) support them.
 
-* [[Configuration]] While an advanced user should be able to clone and modify the firmware repository, the real goal is for something which a less experienced user can customize merely by making some configuration choices in a GUI.
+* [[Customization]] - While an advanced user should be able to clone and modify the firmware repository, the real goal is for something which a less experienced user can customize merely by making some configuration choices in a GUI.
+
+* [[Configuration Mechanism]] - once the user has made their customizations, how are those stored to the node?
 
 * [[Possible Hardware]]
 
