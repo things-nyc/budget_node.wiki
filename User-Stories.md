@@ -41,7 +41,7 @@ This should be fairly simple, somewhat like analog inputs we'd have a configurat
 
 * ***I want to weigh something*** 
 
-We should be able to pull data from an HX711 load cell (scale) interface, the question is more powering it.  Again this requires the periodic wake up and check approach.  
+We should be able to pull data from an HX711 load cell (scale) interface, the question is more powering it (requires 2.6 volts minimum, but does have good powerdown/sleep) Again this requires the periodic wake up and check approach.  Data sheet does not seem to say what the I/O voltages are - particularly, if the MCU's "high" output would be enough to register if the HX711 has a higher supply voltage, ie, run the MCU on 2xAA but the HX711 on a 3rd in series with them.
 
 * ***I want to count people/cars/bicycles***
 
