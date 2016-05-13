@@ -1,4 +1,7 @@
+#Categories
 
+* [By type of Sensor](User-Stories-by-Type-of-Sensor) I have a good idea where to start
+* [By Application](User-Stories-by-Application) I know what I want to do but not where to start
 
 ## ***User Stories by Type of Sensor***
 
