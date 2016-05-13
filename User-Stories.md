@@ -44,6 +44,9 @@ Many MEMS accelerometer chips have a low current motion alarm wakeup mode.  Most
 
 This should be fairly simple, somewhat like analog inputs we'd have a configuration for how often to wake up and take a reading, and what results are interesting to report. However the sensors tend to require 5v.
 
+* ***I want to build a GPS tracker***
+
+Your main challenge may be getting satellite fixes without consuming too much battery.  It should not be too hard to have the node's MCU parse the key data elements out of NMEA UART output from a GPS receiver, however it will definitely be necessary to write some rules about what gets transmitted and when - you cannot simply transmit the entirety of an NMEA message, or even data extracted from every one of them.  Think minutes to hours between updates.
 
 ##User Stories by Application
 
