@@ -18,7 +18,7 @@ This does not look too favorable, as the ATmega328p apparently lacks the memory 
 
 * LPC/Freescale Kinetis KL25Z/KL26Z
 
-This is a small, inexpensive ARM Cortex M0 Microcontroller wit 64K, 128K or more of program flash.  It has a USB peripheral which can be either a device (to plug into a computer) or a host (to talk to USB peripherals, with some software challenge).  The KL25Z is supported in the mbed online environment, while the KL26Z is used on the Teensy-LC (albeit with an expensive accessory programmer).  Bare chip is in the $4 range, Kinetis Freedom board is $15.   
+This is a small, inexpensive ARM Cortex M0 Microcontroller with 64K, 128K or more of program flash.  It has a USB peripheral which can be either a device (to plug into a computer) or a host (to talk to USB peripherals, with some software challenge).  The KL25Z is supported in the mbed online environment, while the KL26Z is used on the Teensy-LC (albeit with an expensive accessory programmer).  Bare chip is in the $4 range, Kinetis Freedom board is $15.   Need another one or a freedom board, teensy, etc to function as an SWD programmer with OpenOCD.
 
 * ST-Micro STM32 series
 
@@ -26,7 +26,7 @@ These are Cortex M0, M3, M4 etc parts with various flash sizes and peripherals. 
 
 * NRF51822 / 52832 
 
-These are ARM Cortex M0 and M4 chips with a built in 2.4 GHz Bluetooth Low Energy radio, which could be interesting for bridging, configuration, etc.  The NRF51822 is available from China in a $8 pre-certified module, but has somewhat limited I/O peripherals.  Some support in mbed and generic GCC.  Required an openocd interface, custom programmer, or jlink.
+These are ARM Cortex M0 and M4 chips with a built in 2.4 GHz Bluetooth Low Energy radio, which could be interesting for bridging, configuration, etc.  The NRF51822 is available from China in a $8 pre-certified module, but has somewhat limited I/O peripherals.  Some support in mbed and generic GCC.  Requires an openocd interface, custom programmer, or jlink.
 
 * TI MSP430
 
