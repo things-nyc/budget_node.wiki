@@ -2,7 +2,7 @@
 
 * [By type of Sensor](#User-Stories-by-Type-of-Sensor) I have a good idea where to start
 * [By Application](#User-Stories-by-Application) I know what I want to do but not where to start
-* [Outputs](#Outputs) I want to control something via the Things Network
+* [Outputs](#Outputs) I want to control something via The Things Network
 
 ## User Stories by Type of Sensor
 
@@ -10,7 +10,7 @@ A user has a problem they want to solve, and a starting idea of what sort of sen
 
 * ***I want to read a switch/button/mechanical contacts***
 
-These are some of the simplest cases.  But we have to distinguish between "normally open" and "normally closed" contacts.  The real question is in which state the electrical circuit will be the majority of the time, as this impacts power usage.
+These are some of the simplest cases.  But we have to distinguish between "normally open" and "normally closed" contacts.  The real question is in which state the electrical circuit will be the majority of the time, as this impacts power usage.  Contact Bounce is probably not a generally issue as we'll inevitably have rules that preclude reporting again before several seconds, though if we implement a local event counter then we do have to account for it.
 
 * ***I want to report when switch contacts close*** 
 
