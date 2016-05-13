@@ -48,7 +48,13 @@ We should be able to pull data from an HX711 load cell (scale) interface, the qu
 Mostly this comes down to the counting sensor, and if it requires power (from us or elsewhere).  Potentially an air-hose type sensor could be self powered enough to generate a signal or close switch contacts and generate a wakeup interrupt.
 
 
-##User Stories by Application## - the "how do I even do this?" section
+##User Stories by Application
+
+The "how do I even do this?" section - a user has an idea, but is not sure what sort of sensor they need.
+
+* ***I want to report when a rat bait station is empty***
+
+Bait stations are typically molded plastic enclosure with several extruded blocks of bait stuck on spikes or wires inside.  Since there are several using a light sensor to "see" when they have been removed as an obstruction to a beam of light may be hard. Depending on design it might be possible to weigh the bait tray (probably requires about 1/2" clearance between the tray and the underlying housing floor), though that could be confused if any foreign objects are brought in (though a persistent increase in weight could be a reportable condition).  Hopefully water does not pool in there.  What else might work - measuring the capacitance of the prongs and see if it changes when the bait is or isn't surrounding them? 
 
 * ***I want to see a picture of someone who does...***
 
