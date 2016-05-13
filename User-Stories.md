@@ -1,7 +1,7 @@
 #Categories
 
-* [By type of Sensor](User-Stories-by-Type-of-Sensor) I have a good idea where to start
-* [By Application](User-Stories-by-Application) I know what I want to do but not where to start
+* [By type of Sensor](#User-Stories-by-Type-of-Sensor) I have a good idea where to start
+* [By Application](#User-Stories-by-Application) I know what I want to do but not where to start
 
 ## ***User Stories by Type of Sensor***
 
@@ -33,7 +33,7 @@ The first question we have to ask is if the sensor requires power we need to sup
 
 * ***I want to report movement/vibration***
 
-Many MEMs accelerometer chips have a low current motion alarm wakeup mode.  Mostly its a question if we want to put (space for) one on the node board itself or require an external module.  And filtering out garbage trucks going over speed bumps.
+Many MEMS accelerometer chips have a low current motion alarm wakeup mode.  Mostly its a question if we want to put (space for) one on the node board itself or require an external module.  And filtering out garbage trucks going over speed bumps.
 
 * ***I want to measure distance with an Ultrasonic Sensor***
 
