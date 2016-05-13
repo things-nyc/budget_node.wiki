@@ -2,6 +2,7 @@
 
 * [By type of Sensor](#User-Stories-by-Type-of-Sensor) I have a good idea where to start
 * [By Application](#User-Stories-by-Application) I know what I want to do but not where to start
+* [Outputs](#Outputs) I want to control something via the Things Network
 
 ## User Stories by Type of Sensor
 
@@ -64,6 +65,45 @@ Mostly this comes down to the counting sensor, and if it requires power (from us
 
 We should be able to pull data from an HX711 load cell (scale) interface, the question is more powering it (requires 2.6 volts minimum, but does have good powerdown/sleep) Again this requires the periodic wake up and check approach.  Data sheet does not seem to say what the I/O voltages are - particularly, if the MCU's "high" output would be enough to register if the HX711 has a higher supply voltage, ie, run the MCU on 2xAA but the HX711 on a 3rd in series with them.
 
+##Outputs
+
+The Things Network is capable of passing messages down to nodes as well, though we may not support this in the first version of the firmware.  The simplest form of downstream messaging is that when a node reports (an item of interest, or just checking in every few hour(s) it can receive a reply message.   Implicit in this, is that you can't control something *quickly* except in response to an event that makes the node wake up and contact the network.
+
+* ***I want to turn on an LED***
+
+
+
+* ***I want to switch Mains (AC) power to something***
+
+We should be able to run a Solid State Relay, especially if we can use a mains power supply for the node.  The main challenge is safe implementation.  In the early stages it may be best to use a packaged relay solution ("powerswitch tail" etc).  It is critical to make sure the switching device can handle the power and type of load (lights vs. motors, etc).
+
+* ***I want to dim a Mains powered light or speed control a Mains powered motor***
+
+Much like the simple on/off case, this requires care to safely implement.  Although implementing a delay after zero crossing to run a TRIAC is within the theoretical capability of our node's process, it is probably better at least initialy to use a separate, connectorized speed controller module.
+
+* ***I want to turn on a small LED***
+
+For low-current examples, this can be done directly from an output of the node's processor.  Likely the node will even have a tiny LED on it.
+
+* ***I want to play a sound / song***
+
+The node should be able to buzz a piezo speaker by itself.  Playing audio could be done with an additional small board hosting a micro SD card and a class-D amplifier.
+
+* ***I want to switch low voltage DC power to something***
+
+If we can use the same source to derive power for the node, running one of the common import multi-channel optoisolated relay cards should be possible. Users will need to be cautioned not to exceed the ratings of the relays.  Power supply safety will be a concern.
+
+* ***I want to run a DC motor***
+
+This can be done with a relay, or if variable speed is desired an H-bridge driver chip like the TB6612FNG or older, more lossy L293D, L297 etc. can be used.  Adapting an Arduino-type "Motor Shield" may be an option.
+
+* ***I want to run a stepper motor***
+
+Weak motors can be driven with an H-bridge, moderate power ones 3d-printer type "Poluluo" style driver modules, higher power ones with industrial type drives (Geckodrive, etc).  Keep in mind that stepper motors consume lots of power when kept on to hold position.  If turned off, or if subjected to torque beyond what they can resist, the MCU will have no way of knowing their position.
+
+* ***I want to run a hobby servo***
+
+Most of the MCUs we are considering can product a pulse width modulated output to a servo.  We may need to boost to closer to 5v.  Servos will consume substantial power even when not moving, so we may want to use something like an RT9701 to enable power to them.  Our firmware could have a configurable rule for how long to leave their power on.
 
 
  
