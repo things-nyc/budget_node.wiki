@@ -1,8 +1,19 @@
 #Categories
 
+* [Unsuitable Applications](#Unsuitable Applications) for which The Things Network is **not** a fit
 * [By type of Sensor](#User-Stories-by-Type-of-Sensor) I have a good idea where to start
 * [By Application](#User-Stories-by-Application) I know what I want to do but not where to start
 * [Outputs](#Outputs) I want to control something via The Things Network
+
+## Unsuitable Applications
+
+* When reliability is required.   
+
+The Things Network makes no guarantees that you node will find a gateway within range, that data sent to the gateway will propagate through the backed, or that the backed will correclty handle your data.  Normally these things will work, **but you cannot count on that**.  Therefore, uses were someones health and safety or the security of property could be imperiled by failure **are not appropriate**.
+
+* High Bandwidth
+
+The Things Network is designed to move *tiny* amounts of data - status reports and updates, configuration changes, etc.  Think of it as sending well less than an SMS text message, only a few times a day, or just a few bytes of data hourly.  Therefore, Video, Audio, and "chatty" data sources are not a fit.  For these you should explore GSM/LTE or Wifi type of connections.
 
 ## User Stories by Type of Sensor
 
