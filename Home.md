@@ -10,7 +10,9 @@ To that end the current thought is to have something that comes out of the box w
 
 * [[Configuration Mechanism]] - once the user has made their customizations, how are those stored to the node?
 
-* [[Possible Hardware]]
+* [[Hardware Requirements]]
+
+* [[Radio and MCU Options]]
 
 * [[Power Supply Considerations]]
 
