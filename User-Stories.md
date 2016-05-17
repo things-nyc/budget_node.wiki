@@ -9,7 +9,7 @@
 
 * When reliability is required.   
 
-The Things Network makes no guarantees that your node will find an active gateway within range, that data sent to a gateway will propagate through the backend, or that the backend will correctly handle your data.  Normally these things work, **but you cannot count on that**.  Therefore, uses were someone's health and safety or the security of property could be imperiled by failure **are not appropriate**.  
+The Things Network makes no guarantees that your node will find an active gateway within range, that data sent to a gateway will propagate through the backend, or that the backend will correctly handle your data.  Normally these things work, **but you cannot count on that**.  Therefore, uses where someone's health and safety or the security of property could be imperiled by failure **are not appropriate**.  
 
 * High Bandwidth
 
